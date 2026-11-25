@@ -1,0 +1,153 @@
+:root {
+    --primary: #0F1B30;
+    --accent: #60A5FA;
+    --background: #0B1220;
+    --surface: #111C2E;
+    --surface-hover: #192840;
+    --text: #E5EDF8;
+    --muted: #94A3B8;
+    --border: #26364D;
+    --success: #34D399;
+    --warning: #FBBF24;
+
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+[data-testid="stAppViewContainer"] {
+    background-color: var(--background);
+}
+
+[data-testid="stMain"] {
+    background-color: var(--background);
+}
+
+[data-testid="stHeader"] {
+    background-color: var(--background);
+}
+
+.block-container {
+    max-width: 1400px;
+    padding: 2.5rem 3rem 4rem;
+}
+
+.block-container {
+    max-width: 1400px;
+    padding: 2.5rem 3rem 4rem;
+}
+
+[data-testid="stSidebar"] {
+    background-color: var(--primary);
+}
+
+[data-testid="stSidebar"] * {
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+h1, h2, h3 {
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+p, label {
+    color: var(--text);
+}
+
+[data-testid="stMetric"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--primary);
+    font-weight: 750;
+}
+
+.stButton > button,
+.stDownloadButton > button {
+    background-color: var(--accent);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    padding: 0.55rem 1.2rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    transform: translateY(-2px);
+}
+
+.stButton > button:focus,
+.stDownloadButton > button:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+[data-testid="stFileUploader"] {
+    background: var(--surface);
+    border: 1px dashed #93C5FD;
+    border-radius: var(--radius);
+    padding: 18px;
+    transition: border-color 0.2s ease;
+}
+
+[data-testid="stFileUploader"]:hover {
+    border-color: var(--accent);
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+[data-testid="stExpander"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+    .block-container {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .block-container {
+        padding: 1.2rem 1rem;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 16px;
+    }
+}

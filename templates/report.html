@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <title>DataLens Report</title>
+    <style>
+      {{ css_content | safe }}
+    </style>
+  </head>
+  <body>
+    <h1>Datalens Analysis Report</h1>
+    <section class="overview">
+      <h2>General Overview</h2>
+      <div class="metrics-container">
+        <div class="metric-card">
+          <h3>Total Rows</h3>
+          <span>{{rows}}</span>
+        </div>
+        <div class="metric-card">
+          <h3>Rows Removed</h3>
+          <span>{{rows_removed}}</span>
+        </div>
+        <div class="metric-card">
+          <h3>Total Columns</h3>
+          <span>{{columns}}</span>
+        </div>
+        <div class="metric-card">
+          <h3>Columns Removed</h3>
+          <span>{{columns_removed}}</span>
+        </div>
+        <div class="metric-card">
+          <h3>Numeric Columns</h3>
+          <span>{{numeric_columns}}</span>
+        </div>
+        <div class="metric-card">
+          <h3>Text Columns</h3>
+          <span>{{text_columns}}</span>
+        </div>
+        <div class="metric-card">
+          <h3>File Size</h3>
+          <span>{{file_size}}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="column-information">
+      <h2>Column Information</h2>
+      {{data_type_html|safe}}
+    </section>
+    <section class="missing-report">
+      <h2>Missing Values Report</h2>
+      {{result_missing|safe}}
+    </section>
+  </body>
+</html>
