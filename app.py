@@ -53,7 +53,7 @@ if uploaded_file:
     else:
         try:
             preview = read_file(uploaded_file, header=None, nrows=5)
-            if preview.empty == True:
+            if preview.empty:
                 st.info("This file contains no data.")
             else:
                 logging.info("file preview loaded successfully")
@@ -67,6 +67,9 @@ if uploaded_file:
         except pd.errors.EmptyDataError:
             st.error("The uploaded file contains no data.")
             logging.warning("uploaded file contains no data")
+        except pd.errors.ParserError:
+            st.error('The CSV file has an invalid format.')
+            logging.exception("invalid CSV format")
         except Exception:
             st.error("Unable to read the uploaded file.")
             logging.exception("failed to read uploaded file preview")
@@ -117,7 +120,7 @@ if uploaded_file:
                     col1.metric('Total Rows',total_rows)
                     col2.metric('Total Columns',total_columns)
                     col2.metric('File Size',file_size_kb)
-                    col1.metric('Missing Rows',missing_count.sum())
+                    col1.metric('Missing Values',missing_count.sum())
 
                 
                     data_type = df.dtypes.reset_index()
